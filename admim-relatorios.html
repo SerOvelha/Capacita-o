@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ser Ovelha - Relatorios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#f3efe2;--green:#37472c;--mustard:#f0b93d;--white:#fffdf7;--error:#a13a2f}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:40px 16px;font-family:Poppins,sans-serif;background:linear-gradient(180deg,var(--cream),#e9e4d2);color:var(--green)}main{max-width:720px;margin:auto}.brand{text-align:center;margin-bottom:22px}.brand span{font:42px Anton,sans-serif;letter-spacing:1px}.brand small{display:block;font-weight:700;letter-spacing:3px}.card{background:var(--white);border:2px solid var(--green);border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(55,71,44,.15)}h1{font:25px Anton,sans-serif;letter-spacing:1px;margin:0 0 5px}p{font-size:14px;color:#5b6551}label{display:block;margin:20px 0 6px;font-size:13px;font-weight:700}input{width:100%;padding:12px 14px;border:1.5px solid #d6d0bd;border-radius:8px;font:inherit}button{border:0;border-radius:8px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{width:100%;margin-top:18px;background:var(--green);color:var(--mustard)}.secondary{background:transparent;color:var(--green);border:1.5px solid var(--green)}.hidden{display:none}.status{min-height:22px;margin-top:14px;font-size:13px}.error{color:var(--error)}.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 12px}.count{font-size:13px;font-weight:700}.table-wrap{overflow:auto;border:1px solid #e5e0cd;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5e0cd;white-space:nowrap}th{background:#f5f2e7}.note{margin-top:16px;font-size:12px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><span>SER OVELHA</span><small>AREA ADMINISTRATIVA</small></div>
+    <section class="card" id="loginCard">
+      <h1>Acessar relatorios</h1>
+      <p>Digite a senha administrativa compartilhada com as pessoas autorizadas.</p>
+      <form id="loginForm">
+        <label for="password">Senha</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Entrar</button>
+      </form>
+      <div class="status" id="loginStatus" role="status"></div>
+    </section>
+    <section class="card hidden" id="reportCard">
+      <h1>Inscricoes</h1>
+      <div class="actions"><span class="count" id="count"></span><div><button class="secondary" id="downloadBtn" type="button">Baixar planilha</button> <button class="secondary" id="signOutBtn" type="button">Sair</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>N.</th><th>Nome</th><th>WhatsApp</th><th>Igreja</th><th>Idade</th><th>Data</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="status" id="reportStatus" role="status"></div>
+    </section>
+    <p class="note">A senha controla esta tela, mas nao substitui uma area com login seguro.</p>
+  </main>
+  <script src="admin-config.js"></script>
+  <script>
+    (function(){
+      const config = window.ADMIN_REPORT_CONFIG || {};
+      const defaultPassword = 'ALTERE-ESTA-SENHA-ANTES-DE-PUBLICAR';
+      const loginCard = document.getElementById('loginCard');
+      const reportCard = document.getElementById('reportCard');
+      const loginStatus = document.getElementById('loginStatus');
+      const reportStatus = document.getElementById('reportStatus');
+      const rowsElement = document.getElementById('rows');
+      const countElement = document.getElementById('count');
+      let registrations = [];
+
+      function setStatus(element, message, type){ element.textContent = message; element.className = 'status ' + (type || ''); }
+      function escapeHtml(value){ const div = document.createElement('div'); div.textContent = value == null ? '' : String(value); return div.innerHTML; }
+      function formatDate(value){ const date = new Date(value); return Number.isNaN(date.getTime()) ? '' : date.toLocaleString('pt-BR'); }
+      function formatNumber(number){ return 'JAM-' + String(number).padStart(4, '0'); }
+      function csvValue(value){ return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"'; }
+
+      async function loadRegistrations(){
+        const counter = await window.storage.get('ser_ovelha_counter', true);
+        const total = parseInt(counter && counter.value, 10) || 0;
+        const result = [];
+        for(let number = 1; number <= total; number++){
+          const registrationNumber = formatNumber(number);
+          try{
+            const stored = await window.storage.get('inscricao:' + registrationNumber, true);
+            if(stored && stored.value) result.push({ numero: registrationNumber, ...JSON.parse(stored.value) });
+          }catch(error){ console.error('Falha ao carregar ' + registrationNumber, error); }
+        }
+        return result;
+      }
+
+      async function showReport(){
+        loginCard.classList.add('hidden'); reportCard.classList.remove('hidden');
+        setStatus(reportStatus, 'Carregando inscricoes...');
+        try{
+          registrations = await loadRegistrations();
+          countElement.textContent = registrations.length + (registrations.length === 1 ? ' inscricao' : ' inscricoes');
+          rowsElement.innerHTML = registrations.map(function(registration){ return '<tr><td>' + registration.numero + '</td><td>' + escapeHtml(registration.nome) + '</td><td>' + escapeHtml(registration.whatsapp) + '</td><td>' + escapeHtml(registration.igreja) + '</td><td>' + escapeHtml(registration.idade) + '</td><td>' + escapeHtml(formatDate(registration.data_inscricao)) + '</td></tr>'; }).join('');
+          setStatus(reportStatus, registrations.length ? '' : 'Ainda nao ha inscricoes.');
+        }catch(error){ setStatus(reportStatus, 'Nao foi possivel carregar as inscricoes.', 'error'); }
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', function(event){
+        event.preventDefault();
+        if(!config.password || config.password === defaultPassword){ setStatus(loginStatus, 'Defina uma senha em admin-config.js antes de usar.', 'error'); return; }
+        if(document.getElementById('password').value !== config.password){ setStatus(loginStatus, 'Senha incorreta.', 'error'); return; }
+        sessionStorage.setItem('ser_ovelha_report_access', 'granted');
+        showReport();
+      });
+
+      document.getElementById('downloadBtn').addEventListener('click', function(){
+        const header = ['Numero da inscricao','Nome completo','WhatsApp','Igreja / Congregacao','Idade','Data da inscricao'];
+        const lines = [header].concat(registrations.map(function(registration){ return [registration.numero, registration.nome, registration.whatsapp, registration.igreja, registration.idade, formatDate(registration.data_inscricao)]; }));
+        const csv = String.fromCharCode(0xFEFF) + lines.map(function(line){ return line.map(csvValue).join(';'); }).join(String.fromCharCode(13,10));
+        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        const link = document.createElement('a'); link.href = url; link.download = 'relatorio-inscricoes-ser-ovelha-' + new Date().toISOString().slice(0,10) + '.csv'; document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('signOutBtn').addEventListener('click', function(){ sessionStorage.removeItem('ser_ovelha_report_access'); registrations = []; reportCard.classList.add('hidden'); loginCard.classList.remove('hidden'); document.getElementById('password').value = ''; });
+      if(sessionStorage.getItem('ser_ovelha_report_access') === 'granted' && config.password && config.password !== defaultPassword) showReport();
+    })();
+  </script>
+</body>
+</html>

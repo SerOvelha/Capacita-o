@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ser Ovelha — Inscrição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #f3efe2;
+    --cream-2: #e9e4d2;
+    --green-dark: #37472c;
+    --green-mid: #4c5c39;
+    --olive-band: #6f7a4e;
+    --mustard: #f0b93d;
+    --mustard-dark: #d99b1f;
+    --ink: #26301e;
+    --white: #fffdf7;
+    --error: #a13a2f;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    font-family:'Poppins', sans-serif;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.5), transparent 55%),
+      linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+    color: var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding: 40px 16px 60px;
+  }
+
+  .page{
+    width:100%;
+    max-width:640px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    text-align:center;
+    margin-bottom: 22px;
+  }
+  .hero .script{
+    font-family:'Dancing Script', cursive;
+    font-size: 46px;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: -6px;
+  }
+  .hero .title{
+    font-family:'Anton', sans-serif;
+    font-size: clamp(48px, 13vw, 78px);
+    color: var(--green-dark);
+    letter-spacing: 1px;
+    line-height: 0.95;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.06);
+  }
+  .hero .subtitle{
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    letter-spacing: 6px;
+    font-size: 15px;
+    color: var(--ink);
+    margin-top: 6px;
+  }
+
+  .ribbon{
+    background: var(--olive-band);
+    display:flex;
+    justify-content:center;
+    padding: 6px 0;
+    margin: 18px 0 0;
+  }
+  .ribbon-inner{
+    background: var(--green-dark);
+    color: var(--mustard);
+    font-family:'Anton', sans-serif;
+    letter-spacing: 2px;
+    font-size: clamp(18px, 5vw, 26px);
+    padding: 10px 26px;
+  }
+  .details{
+    text-align:center;
+    font-weight:700;
+    font-size: clamp(18px, 5vw, 22px);
+    margin: 14px 0 26px;
+    color: var(--ink);
+  }
+
+  /* ---------- CARD / FORM ---------- */
+  .card{
+    background: var(--white);
+    border-radius: 14px;
+    border: 2px solid var(--green-dark);
+    box-shadow: 0 10px 30px rgba(55,71,44,0.15);
+    padding: 30px 26px 26px;
+  }
+  .card h2{
+    font-family:'Anton', sans-serif;
+    letter-spacing:1px;
+    color: var(--green-dark);
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .card p.lead{
+    font-size: 14px;
+    color: #5b6551;
+    margin-bottom: 22px;
+  }
+
+  label{
+    display:block;
+    font-size: 13px;
+    font-weight:600;
+    letter-spacing: 0.4px;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+    margin-top: 16px;
+  }
+  label:first-of-type{ margin-top:0; }
+
+  input, select{
+    width:100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #d6d0bd;
+    background: #fbfaf5;
+    font-family:'Poppins', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, select:focus{
+    outline:none;
+    border-color: var(--olive-band);
+    box-shadow: 0 0 0 3px rgba(111,122,78,0.25);
+  }
+  .error-msg{
+    color: var(--error);
+    font-size: 12.5px;
+    margin-top: 5px;
+    min-height: 16px;
+  }
+
+  button.submit{
+    width:100%;
+    margin-top: 26px;
+    padding: 15px;
+    border:none;
+    border-radius: 10px;
+    background: var(--green-dark);
+    color: var(--mustard);
+    font-family:'Anton', sans-serif;
+    letter-spacing: 1.5px;
+    font-size: 17px;
+    cursor:pointer;
+    transition: transform .12s ease, background .15s ease;
+  }
+  button.submit:hover{ background:#2c3a23; }
+  button.submit:active{ transform: scale(0.98); }
+  button.submit:disabled{ opacity:0.6; cursor:not-allowed; }
+
+  .verse{
+    text-align:center;
+    margin-top: 26px;
+    font-size: 12.5px;
+    color: #6a7460;
+  }
+  .verse b{ display:block; font-size:13px; color: var(--green-dark); margin-top:4px;}
+
+  .report-action{
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e0cd;
+    text-align:center;
+  }
+  .report-action p{
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #6a7460;
+  }
+  .report-btn{
+    width:100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--green-dark);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--green-dark);
+    font-family:'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight:700;
+    cursor:pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .report-btn:hover{ background: var(--green-dark); color: var(--mustard); }
+  .report-btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+  /* ---------- CONFIRMATION ---------- */
+  .confirm{ display:none; text-align:center; }
+  .confirm.show{ display:block; }
+  .form-wrap.hide{ display:none; }
+
+  .tag{
+    position:relative;
+    width: 230px;
+    margin: 10px auto 22px;
+    background: var(--mustard);
+    border: 3px solid var(--green-dark);
+    border-radius: 16px;
+    padding: 34px 10px 22px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  }
+  .tag::before{
+    content:"";
+    position:absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 3px solid var(--green-dark);
+  }
+  .tag .label{
+    font-size: 11px;
+    font-weight:700;
+    letter-spacing: 2px;
+    color: var(--green-dark);
+    opacity:0.75;
+  }
+  .tag .number{
+    font-family:'Anton', sans-serif;
+    font-size: 40px;
+    color: var(--green-dark);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .confirm h2{
+    font-family:'Anton', sans-serif;
+    color: var(--green-dark);
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .confirm p{
+    color:#5b6551;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .confirm .summary{
+    text-align:left;
+    background:#fbfaf5;
+    border:1.5px solid #e5e0cd;
+    border-radius:10px;
+    padding: 14px 16px;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .confirm .summary div{ margin-bottom:6px; }
+  .confirm .summary b{ color: var(--green-dark); }
+
+  .new-btn{
+    background:none;
+    border:1.5px solid var(--green-dark);
+    color: var(--green-dark);
+    font-weight:600;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor:pointer;
+    font-size:13px;
+    margin-top:6px;
+  }
+  .new-btn:hover{ background: var(--cream-2); }
+
+  @media (prefers-reduced-motion: no-preference){
+    .card{ animation: rise .5s ease; }
+    @keyframes rise{ from{ opacity:0; transform: translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="script">ser</div>
+    <div class="title">OVELHA</div>
+    <div class="subtitle">CAPACITAÇÃO&nbsp; JAM</div>
+  </div>
+
+  <div class="ribbon"><div class="ribbon-inner">INSCRIÇÃO ABERTA</div></div>
+  <div class="details">08 de agosto · às 15h na IBB</div>
+
+  <div class="card">
+    <div class="form-wrap" id="formWrap">
+      <h2>Faça sua inscrição</h2>
+      <p class="lead">Preencha os dados abaixo para garantir sua vaga na turma.</p>
+
+      <form id="regForm" novalidate>
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Seu nome completo">
+        <div class="error-msg" id="err-nome"></div>
+
+        <label for="whatsapp">WhatsApp</label>
+        <input type="tel" id="whatsapp" placeholder="(00) 00000-0000">
+        <div class="error-msg" id="err-whatsapp"></div>
+
+        <label for="igreja">Igreja / Congregação</label>
+        <input type="text" id="igreja" placeholder="Ex: IBB - Igreja Batista de Betânia">
+        <div class="error-msg" id="err-igreja"></div>
+
+        <label for="idade">Idade</label>
+        <input type="number" id="idade" min="10" max="120" placeholder="Sua idade">
+        <div class="error-msg" id="err-idade"></div>
+
+        <button type="submit" class="submit" id="submitBtn">Confirmar inscrição</button>
+      </form>
+
+      <div class="verse">
+        "As minhas ovelhas conhecem a minha voz, e eu conheço-as, e elas seguem-me"
+        <b>João 10:27</b>
+      </div>
+
+    </div>
+
+    <div class="confirm" id="confirmWrap">
+      <h2>Inscrição confirmada!</h2>
+      <p>Guarde o número da sua inscrição.</p>
+
+      <div class="tag">
+        <div class="label">Nº DE INSCRIÇÃO</div>
+        <div class="number" id="regNumber">JAM-0000</div>
+      </div>
+
+      <div class="summary" id="regSummary"></div>
+
+      <button class="new-btn" id="newRegBtn">Fazer outra inscrição</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const form = document.getElementById('regForm');
+  const formWrap = document.getElementById('formWrap');
+  const confirmWrap = document.getElementById('confirmWrap');
+  const submitBtn = document.getElementById('submitBtn');
+  const newRegBtn = document.getElementById('newRegBtn');
+  const reportBtn = document.getElementById('reportBtn');
+
+  const fields = {
+    nome: document.getElementById('nome'),
+    whatsapp: document.getElementById('whatsapp'),
+    igreja: document.getElementById('igreja'),
+    idade: document.getElementById('idade'),
+  };
+
+  function clearErrors(){
+    ['nome','whatsapp','igreja','idade'].forEach(k=>{
+      document.getElementById('err-'+k).textContent = '';
+    });
+  }
+
+  function validate(){
+    clearErrors();
+    let ok = true;
+
+    if(!fields.nome.value.trim() || fields.nome.value.trim().length < 3){
+      document.getElementById('err-nome').textContent = 'Informe o nome completo.';
+      ok = false;
+    }
+    const waDigits = fields.whatsapp.value.replace(/\D/g,'');
+    if(waDigits.length < 10){
+      document.getElementById('err-whatsapp').textContent = 'Informe um WhatsApp válido com DDD.';
+      ok = false;
+    }
+    if(!fields.igreja.value.trim()){
+      document.getElementById('err-igreja').textContent = 'Informe sua igreja ou congregação.';
+      ok = false;
+    }
+    const idadeVal = parseInt(fields.idade.value, 10);
+    if(!idadeVal || idadeVal < 10 || idadeVal > 120){
+      document.getElementById('err-idade').textContent = 'Informe uma idade válida.';
+      ok = false;
+    }
+    return ok;
+  }
+
+  async function getNextNumber(){
+    // shared counter so every participant gets a unique sequential number
+    const key = 'ser_ovelha_counter';
+    let current = 0;
+    try{
+      const res = await window.storage.get(key, true);
+      if(res && res.value){
+        current = parseInt(res.value, 10) || 0;
+      }
+    }catch(e){
+      current = 0;
+    }
+    const next = current + 1;
+    await window.storage.set(key, String(next), true);
+    return next;
+  }
+
+  function formatNumber(n){
+    return 'JAM-' + String(n).padStart(4, '0');
+  }
+
+  async function saveRegistration(numberStr, data){
+    try{
+      await window.storage.set('inscricao:' + numberStr, JSON.stringify(data), true);
+    }catch(e){
+      console.error('Falha ao salvar inscrição', e);
+    }
+  }
+
+  async function createRegistration(data){
+    const number = await getNextNumber();
+    const numberStr = formatNumber(number);
+    await saveRegistration(numberStr, data);
+    return numberStr;
+  }
+
+  function csvValue(value){
+    return '"' + String(value ?? '').replace(/"/g, '""') + '"';
+  }
+
+  function formatRegistrationDate(value){
+    if(!value) return '';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? value : date.toLocaleString('pt-BR');
+  }
+
+  async function loadRegistrations(){
+    let total = 0;
+    try{
+      const result = await window.storage.get('ser_ovelha_counter', true);
+      total = parseInt(result && result.value, 10) || 0;
+    }catch(e){
+      console.error('Falha ao consultar inscri\u00e7\u00f5es', e);
+    }
+
+    const registrations = [];
+    for(let number = 1; number <= total; number++){
+      const registrationNumber = formatNumber(number);
+      try{
+        const result = await window.storage.get('inscricao:' + registrationNumber, true);
+        if(result && result.value){
+          registrations.push({
+            numero: registrationNumber,
+            ...JSON.parse(result.value)
+          });
+        }
+      }catch(e){
+        console.error('Falha ao carregar ' + registrationNumber, e);
+      }
+    }
+    return registrations;
+  }
+
+  if(reportBtn) reportBtn.addEventListener('click', async function(){
+    const originalText = reportBtn.textContent;
+    reportBtn.disabled = true;
+    reportBtn.textContent = 'Gerando relat\u00f3rio...';
+
+    try{
+      const registrations = await loadRegistrations();
+      const rows = [
+        ['N\u00ba da inscri\u00e7\u00e3o', 'Nome completo', 'WhatsApp', 'Igreja / Congrega\u00e7\u00e3o', 'Idade', 'Data da inscri\u00e7\u00e3o'],
+        ...registrations.map(registration => [
+          registration.numero,
+          registration.nome,
+          registration.whatsapp,
+          registration.igreja,
+          registration.idade,
+          formatRegistrationDate(registration.data_inscricao)
+        ])
+      ];
+      const csv = String.fromCharCode(0xFEFF) + rows.map(row => row.map(csvValue).join(';')).join(String.fromCharCode(13, 10));
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'relatorio-inscricoes-ser-ovelha-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+
+      if(!registrations.length){
+        alert('Nenhuma inscri\u00e7\u00e3o foi encontrada. A planilha com os cabe\u00e7alhos foi baixada.');
+      }
+    }catch(e){
+      console.error('Falha ao gerar relat\u00f3rio', e);
+      alert('N\u00e3o foi poss\u00edvel gerar o relat\u00f3rio. Tente novamente.');
+    }finally{
+      reportBtn.disabled = false;
+      reportBtn.textContent = originalText;
+    }
+  });
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    if(!validate()) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+
+    const data = {
+      nome: fields.nome.value.trim(),
+      whatsapp: fields.whatsapp.value.trim(),
+      igreja: fields.igreja.value.trim(),
+      idade: fields.idade.value.trim(),
+      data_inscricao: new Date().toISOString(),
+    };
+
+    let numberStr;
+    try{
+      numberStr = await createRegistration(data);
+    }catch(err){
+      console.error('Falha ao salvar inscricao', err);
+      alert('Nao foi possivel concluir a inscricao. Tente novamente.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Confirmar inscricao';
+      return;
+    }
+
+    document.getElementById('regNumber').textContent = numberStr;
+    document.getElementById('regSummary').innerHTML =
+      '<div><b>Nome:</b> ' + escapeHtml(data.nome) + '</div>' +
+      '<div><b>WhatsApp:</b> ' + escapeHtml(data.whatsapp) + '</div>' +
+      '<div><b>Igreja:</b> ' + escapeHtml(data.igreja) + '</div>' +
+      '<div><b>Idade:</b> ' + escapeHtml(data.idade) + '</div>';
+
+    formWrap.classList.add('hide');
+    confirmWrap.classList.add('show');
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Confirmar inscrição';
+  });
+
+  newRegBtn.addEventListener('click', function(){
+    form.reset();
+    clearErrors();
+    confirmWrap.classList.remove('show');
+    formWrap.classList.remove('hide');
+  });
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+})();
+</script>
+</body>
+</html>
